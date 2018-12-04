@@ -9,21 +9,36 @@ Two parts API secure_sock and TLSMAN:
     * modifications to current modules (e.g. gcoap) should be minimum
   + [PR #9450](https://github.com/RIOT-OS/RIOT/pull/9450): working test with nanocoap, gcoap partially working.
 - [TLSMAN](https://github.com/RIOT-OS/RIOT/issues/7649): abstracts away the underlying SSL/TLS implementation so that it is transparent to the users
-  + [PR #9066](https://github.com/RIOT-OS/RIOT/pull/9066)
+  + [PR Introduce TLSMAN](https://github.com/RIOT-OS/RIOT/pull/9066), [PR add support for sock_async](https://github.com/RIOT-OS/RIOT/pull/9446)
   + [comment from kb2ma](https://github.com/RIOT-OS/RIOT/pull/9450#issuecomment-413820947):
   > with current (17.8.2018) form of sock_secure, it is hard to integrate with gcoap
+    - gcoap runs its own event loop and handle timeout
 
 ##### work by kb2ma
 
 >  [tdsec](https://github.com/kb2ma/RIOT/tree/sock/tdsec), as a kind of 'simplest possible' sock wrapper for tinydtls to work with gcoap.
 
-- is an tinydlts-based adapter for sock
+- is a tinydlts-based adapter for sock
+- uses sock and dtls internally, hides it away from the user (application like gcoap)
+
+##### generic sock
+
+- [kaspar030 suggests generic sock type](https://github.com/RIOT-OS/RIOT/pull/8149#issuecomment-348470601).
+- [miri64: a layer above sock](https://github.com/RIOT-OS/RIOT/pull/8149#issuecomment-348486928)
+
+#### Summary
+
+- the current sock_secure and TLSMAN cannot easily be integrated into gcoap because it wants to handle all messages by itself (instead of letting gcoap uses its own event loop, handles messages by itself)
+- the event loop and listening in gcoap can be avoided if gcoap uses event to wait like stated in [this comment](https://github.com/RIOT-OS/RIOT/issues/8130#issuecomment-346810914). kb2ma [said](https://github.com/RIOT-OS/RIOT/issues/8130#issuecomment-370307349) that test with async sock is being worked on.
+- tdsec is the most close to a working integration of tinydtls with gcoap (but specific to tinydtls and sock)
+- if sock is generic (which is still a WIP, in discussion), the underlying implementation (sock_udp, sock_tcp, sock_secure) should be interchangeable without affecting other modules (e.g. gcoap)
+
 #### things to read on
 
-- gcoap event loop
 - sock_async
 - generic sock
 - synchronous handling in application
+- gcoap sock implementation - "gcoap sock take both the role of client/server"
 
  
 
