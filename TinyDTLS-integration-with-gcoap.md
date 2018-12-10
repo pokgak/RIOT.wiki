@@ -1,6 +1,9 @@
 Maybe better to write new sock_secure that sits on top of dtls and sock_udp. Then all calls to sock_udp in gcoap can be changed to use sock_secure using ifdefs.
 
 #### Current status - 4.12.2018
+##### work by wolfSSL team
+
+- [PR 10308](https://github.com/RIOT-OS/RIOT/pull/10308) - waiting for review
 
 ##### work by rfuentess
 
