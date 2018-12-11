@@ -4,6 +4,7 @@ Maybe better to write new sock_secure that sits on top of dtls and sock_udp. The
 ##### work by wolfSSL team
 
 - [PR 10308](https://github.com/RIOT-OS/RIOT/pull/10308) - waiting for review
+- provides wrapper for basic operation (create/destroy/close context, session)  [sock_dtls API](https://github.com/RIOT-OS/RIOT/pull/10308/files#diff-02f748539d693115a59aa769d3ebda46)
 
 ##### work by rfuentess
 
