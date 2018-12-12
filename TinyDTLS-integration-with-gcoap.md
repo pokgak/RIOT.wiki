@@ -1,5 +1,17 @@
 DTLS API is largely based on TLS, which is targeted for TCP connections. So it is harder to make it semantically similar to UDP.
 
+#### Meeting 12.12.2018
+
+- sock_secure API for both TLS and DTLS is not needed in RIOT use cases. In an IoT environment, the users typically knows from start which underlying protocol to use.
+- sock_secure and tdsec uses `connect` as part of API to create session between client and server, which is confusing to API users because traditional socket has different meaning for `connect`
+  + wolfSSL's `create` and `destroy` is better
+- Passing the created sock_udp like in tdsec is probably better because then the application still have access to the sock
+
+##### Conclusion
+
+- 2 different APIs for TLS and DTLS
+- wolfSSL as reference for the API with approach in tdsec
+
 #### Current status - 4.12.2018
 ##### work by wolfSSL team
 
