@@ -1,4 +1,4 @@
-Maybe better to write new sock_secure that sits on top of dtls and sock_udp. Then all calls to sock_udp in gcoap can be changed to use sock_secure using ifdefs.
+DTLS API is largely based on TLS, which is targeted for TCP connections. So it is harder to make it semantically similar to UDP. Concepts such as sessions is not how UDP is used.
 
 #### Current status - 4.12.2018
 ##### work by wolfSSL team
