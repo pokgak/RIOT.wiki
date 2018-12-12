@@ -22,7 +22,7 @@ DTLS API is largely based on TLS, which is targeted for TCP connections. So it i
 
 Two parts API secure_sock and TLSMAN:
 - [sock_secure (old: secure_sock)](https://github.com/RIOT-OS/RIOT/issues/7397): sits on top of sock and uses TLSMAN to abstracts which dtls implementation are used (tinydtls, wolfssl)  
-  + [last update 22 May](https://github.com/RIOT-OS/RIOT/issues/7397#issuecomment-391048439):
+  + [latest API update](https://github.com/RIOT-OS/RIOT/issues/7397#issuecomment-391048439):
     * sock_secure should be integrated into sock as optional (like sock_async)
     * modifications to current modules (e.g. gcoap) should be minimum
   + [PR #9450](https://github.com/RIOT-OS/RIOT/pull/9450): working test with nanocoap, gcoap partially working.
