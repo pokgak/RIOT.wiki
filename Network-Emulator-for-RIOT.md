@@ -1,0 +1,1 @@
+Aims to provide network emulator for RIOT as alternative to hardware testbeds. It can be use to test RIOT networking application and supports defining custom topologies. It should run RIOTs kernel and networking stack, meaning code run on the emulator can also run on physical hardware with little to no changes at all.
